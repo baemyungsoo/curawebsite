@@ -140,6 +140,31 @@
   @media (min-width: 720px) {
     .features-grid { grid-template-columns: repeat(4, 1fr); }
   }
+  /* "See it in action" phone recreations (Dec 17, 2026) — same card/row tokens as the hero panel */
+  .demo-row { display: flex; flex-wrap: wrap; gap: 28px; justify-content: center; align-items: flex-start; }
+  .demo-fig { margin: 0; flex: 1 1 300px; max-width: 360px; display: flex; flex-direction: column; gap: 16px; }
+  .demo-phone { border-radius: 28px; overflow: hidden; border: 1px solid var(--line); background: var(--canvas); background-image: var(--hero-panel-glow); box-shadow: 0 30px 60px -30px rgba(76,142,254,0.30); }
+  .demo-top { display: flex; align-items: center; justify-content: space-between; padding: 14px 16px; background: var(--topbar-bg); border-bottom: 1px solid var(--line); }
+  .demo-body { padding: 16px; display: flex; flex-direction: column; font-size: 13px; line-height: 1.5; color: var(--text); }
+  .demo-q { align-self: flex-end; max-width: 82%; padding: 8px 12px; border-radius: 16px 16px 4px 16px; background: var(--accent-container); font-size: 13px; }
+  .demo-a { font-size: 13px; line-height: 1.55; }
+  .demo-chip { flex-shrink: 0; padding: 6px 11px; border-radius: 999px; border: 1px solid var(--line); font-size: 12px; color: var(--text); }
+  .demo-med { border-radius: 16px; background: var(--card); border: 1px solid var(--line); padding: 12px 14px; display: flex; flex-direction: column; gap: 8px; }
+  .demo-med-name { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 14px; font-variation-settings: 'wght' 500; }
+  .demo-flag { flex-shrink: 0; font-size: 11px; padding: 3px 8px; border-radius: 999px; border: 1px solid currentColor; }
+  .demo-note { font-size: 12px; line-height: 1.45; color: var(--text-secondary); border-left: 2px solid; padding-left: 8px; }
+  .demo-detail { font-size: 12px; color: var(--text-secondary); }
+  .demo-fold { display: flex; justify-content: space-between; padding: 4px 4px; font-size: 13px; color: var(--text-secondary); font-variation-settings: 'wght' 500; }
+  .demo-pill { padding: 6px 14px; border-radius: 999px; background: var(--row); color: var(--text-secondary); font-size: 12px; }
+  .demo-pill-on { background: var(--glow-blue); color: var(--text); }
+  .demo-day { display: flex; justify-content: space-between; align-items: baseline; font-size: 13px; font-variation-settings: 'wght' 500; margin-top: 2px; }
+  .demo-day span:last-child { font-size: 11px; color: var(--text-secondary); font-variation-settings: 'wght' 400; }
+  .demo-slot { font-size: 11px; color: var(--text-secondary); margin-bottom: -4px; }
+  .demo-log { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 9px 12px; border-radius: 14px; background: var(--row); font-size: 13px; }
+  .demo-sub { font-size: 11px; }
+  .demo-badge { flex-shrink: 0; font-size: 11px; padding: 3px 9px; border-radius: 999px; }
+  .demo-cap { font-size: 14px; line-height: 1.55; color: var(--text-secondary); text-align: center; }
+  .demo-cap strong { display: block; color: var(--text); font-size: 16px; font-weight: normal; font-variation-settings: 'wght' 500; margin-bottom: 4px; }
   /* FAQ accordion — native <details>/<summary>, themed to match cura's card/row system */
   details.faq-item { border: 1px solid var(--line); border-radius: 14px; background: var(--row); padding: 0 18px; transition: background-color 0.4s ease; }
   details.faq-item summary { cursor: pointer; padding: 16px 28px 16px 0; font-size: 15px; font-variation-settings: 'wght' 400; color: var(--text); list-style: none; position: relative; }
@@ -224,7 +249,7 @@
         </div>
         <div>
           <div style="font-size: 22px; font-variation-settings: 'wght' 400;">Android</div>
-          <div style="font-size: 13px; color: var(--text-secondary);">free, on-device first</div>
+          <div style="font-size: 13px; color: var(--text-secondary);">free, works offline</div>
         </div>
       </div>
     </div>
@@ -467,6 +492,159 @@
         <p style="margin: 0; font-size: 14px; line-height: 1.55; color: var(--text-secondary);">Sign in with Google and every phone on your family account sees the same schedule. No signal? cura keeps working from the phone's own copy and catches up as soon as you're back online.</p>
       </div>
 
+    </div>
+  </section>
+
+  <!-- ============== IN ACTION (Dec 17, 2026) ==============
+       Three screens recreated in HTML from the real app (concierge_screen.dart,
+       medications_screen.dart, log_screen.dart), filled with the fictional Tan
+       family from the dev test data — no real person's details. -->
+  <section id="in-action" class="reveal" style="position: relative; z-index: 1; background: var(--section-glass); backdrop-filter: blur(22px); -webkit-backdrop-filter: blur(22px); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);">
+    <div style="max-width: 1280px; margin: 0 auto; padding: 72px clamp(20px, 5vw, 64px);">
+    <div style="max-width: 600px; margin: 0 auto 40px; text-align: center; display: flex; flex-direction: column; gap: 12px;">
+      <span style="font-size: 13px; color: var(--secondary); letter-spacing: 0.04em; text-transform: uppercase;">See it in action</span>
+      <h2 style="margin: 0; font-size: clamp(26px, 3.4vw, 34px); font-variation-settings: 'wght' 400;">Ask, check, look back</h2>
+      <p style="margin: 0; font-size: 16px; color: var(--text-secondary);">Three of cura's screens, shown with a sample family — the Tans and Grandma Grace.</p>
+    </div>
+
+    <div class="demo-row">
+
+      <!-- ===== Screen 1: Ask cura ===== -->
+      <figure class="demo-fig">
+        <div class="demo-phone">
+          <div class="demo-top">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--text)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+            <span style="font-size: 19px; font-variation-settings: 'wght' 400;"><span style="color: var(--accent); font-variation-settings: 'wght' 650;">ask</span>cura</span>
+            <span style="width: 18px;"></span>
+          </div>
+          <div class="demo-body" style="gap: 14px;">
+            <div style="font-size: 13px; color: var(--text-secondary);">Good evening, <span style="color: var(--accent);">Darren</span></div>
+            <div style="font-size: 20px; line-height: 1.3;"><span style="color: var(--accent);">Grace's</span> <span style="color: var(--accent);">8PM</span> dose has 2 medicines in about 40 minutes.</div>
+
+            <div class="demo-q">What's next for Grace?</div>
+            <div class="demo-a">
+              Grace's next dose is at 8PM, in about 40 minutes with 2 medicines: Glucophage 500mg and Norvasc 5mg.
+              <div style="display: flex; align-items: center; justify-content: space-between; margin-top: 10px;">
+                <span style="font-size: 11px; color: var(--text-secondary);">as of 19:20</span>
+                <span style="font-size: 12px; padding: 5px 12px; border-radius: 999px; border: 1px solid var(--accent); color: var(--accent);">Go to dose</span>
+              </div>
+            </div>
+
+            <div class="demo-q">did ethan take his morning dose</div>
+            <div class="demo-a">
+              <div style="font-size: 12px; font-style: italic; color: var(--text-secondary); margin-bottom: 6px;">Checking Ethan's morning doses…</div>
+              Yes, Ethan took Zyrtec 10mg at 7:45AM.
+            </div>
+
+            <!-- member button + composer (rolled open) -->
+            <div style="display: flex; justify-content: flex-end; margin-top: 2px;">
+              <span aria-hidden="true" style="width: 40px; height: 40px; border-radius: 50%; background: #A3B4BD; color: #1B1F27; display: flex; align-items: center; justify-content: center; font-size: 16px; font-variation-settings: 'wght' 500;">G</span>
+            </div>
+            <div style="border: 1px solid var(--line); background: var(--card); border-radius: 22px; padding: 10px 10px 8px 14px; display: flex; flex-direction: column; gap: 8px;">
+              <div style="display: flex; gap: 6px; overflow: hidden; white-space: nowrap;">
+                <span class="demo-chip">What's next for Grace?</span>
+                <span class="demo-chip">Anything pending for Grace?</span>
+              </div>
+              <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px;">
+                <span style="font-size: 14px; color: var(--text-secondary);">Ask <span style="color: var(--accent);">cura</span> about Grace…</span>
+                <span aria-hidden="true" style="width: 36px; height: 36px; border-radius: 50%; background: var(--accent); display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--on-cta)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <figcaption class="demo-cap"><strong>Ask cura</strong>Ask in plain words, by tapping a suggestion or typing. Answers come from your own family's records.</figcaption>
+      </figure>
+
+      <!-- ===== Screen 2: Medications with warnings ===== -->
+      <figure class="demo-fig">
+        <div class="demo-phone">
+          <div class="demo-top">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--text)" stroke-width="1.8" stroke-linecap="round"><path d="M3.5 6.5h17M3.5 12h17M3.5 17.5h17"/></svg>
+            <span style="font-size: 17px; font-variation-settings: 'wght' 400;">Medications</span>
+            <span style="font-size: 12px; color: var(--text-secondary);">Darren</span>
+          </div>
+          <div class="demo-body" style="gap: 12px;">
+            <div style="border-radius: 14px; padding: 10px 12px; border: 1px solid var(--warn-allergy); background: color-mix(in srgb, var(--warn-allergy) 12%, transparent); font-size: 12px;">
+              <span style="color: var(--warn-allergy); font-variation-settings: 'wght' 500;">Drug Allergies</span><br>
+              <span style="color: var(--text);">Penicillins</span>
+            </div>
+
+            <div class="demo-med" style="border-color: var(--warn-allergy); box-shadow: 0 0 24px -8px var(--warn-allergy);">
+              <div class="demo-med-name">
+                <span>Augmentin 625mg Tablet</span>
+                <span class="demo-flag" style="color: var(--warn-allergy);">Allergy</span>
+              </div>
+              <div class="demo-note" style="border-color: var(--warn-allergy);">Contains amoxicillin, a penicillin — Darren is recorded as allergic to Penicillins.</div>
+              <div class="demo-detail">Dosage: 1 Tablet · Twice daily<br>Course ends 21 Dec 2026</div>
+            </div>
+
+            <div class="demo-med" style="border-color: var(--warn-interaction); box-shadow: 0 0 24px -8px var(--warn-interaction);">
+              <div class="demo-med-name">
+                <span>Brufen 400mg Tablet</span>
+                <span class="demo-flag" style="color: var(--warn-interaction);">Interaction</span>
+              </div>
+              <div class="demo-note" style="border-color: var(--warn-interaction);">With Micardis: anti-inflammatory painkillers can weaken blood-pressure medicines and strain the kidneys.</div>
+              <div class="demo-detail">Dosage: 1 Tablet · Three times daily</div>
+            </div>
+
+            <div class="demo-med">
+              <div class="demo-med-name">
+                <span>Micardis 40mg Tablet</span>
+                <span class="demo-flag" style="color: var(--warn-interaction);">Interaction</span>
+              </div>
+              <div class="demo-detail">Dosage: 1 Tablet · Once daily</div>
+            </div>
+
+            <div class="demo-fold"><span>Finished courses (1)</span><span>⌄</span></div>
+            <div class="demo-fold"><span>Discontinued courses (1)</span><span>⌄</span></div>
+          </div>
+        </div>
+        <figcaption class="demo-cap"><strong>Safety checks, in plain sight</strong>Allergy clashes and known interactions are flagged on the medicine itself, checked against Singapore's HSA registry.</figcaption>
+      </figure>
+
+      <!-- ===== Screen 3: Dose history ===== -->
+      <figure class="demo-fig">
+        <div class="demo-phone">
+          <div class="demo-top">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--text)" stroke-width="1.8" stroke-linecap="round"><path d="M3.5 6.5h17M3.5 12h17M3.5 17.5h17"/></svg>
+            <span style="font-size: 17px; font-variation-settings: 'wght' 400;">Dose History</span>
+            <span style="font-size: 12px; color: var(--text-secondary);">Grace Lim</span>
+          </div>
+          <div class="demo-body" style="gap: 12px;">
+            <div class="demo-med" style="gap: 10px;">
+              <div style="font-size: 14px; font-variation-settings: 'wght' 500;">Adherence Summary</div>
+              <div style="font-size: 22px; color: var(--taken);">92% <span style="font-size: 13px; color: var(--text-secondary);">of all doses taken</span></div>
+              <div style="display: flex; justify-content: space-around; text-align: center; font-size: 11px; color: var(--text-secondary);">
+                <div><div style="font-size: 17px; color: var(--text);">38</div>Total</div>
+                <div><div style="font-size: 17px; color: var(--taken);">35</div>Taken</div>
+                <div><div style="font-size: 17px; color: var(--missed);">3</div>Missed</div>
+              </div>
+            </div>
+
+            <div style="display: flex; gap: 8px;">
+              <span class="demo-pill demo-pill-on">All</span>
+              <span class="demo-pill">Taken</span>
+              <span class="demo-pill">Missed</span>
+            </div>
+
+            <div class="demo-day"><span>Today, 17 Dec</span><span>2 taken · 0 missed</span></div>
+            <div class="demo-slot">Morning · 08:00</div>
+            <div class="demo-log"><div><div>Glucophage 500mg</div><div class="demo-sub" style="color: var(--taken);">Taken at 08:05</div></div><span class="demo-badge" style="color: var(--taken); background: var(--taken-tint);">Taken</span></div>
+            <div class="demo-log"><div><div>Norvasc 5mg</div><div class="demo-sub" style="color: var(--taken);">Taken at 08:05</div></div><span class="demo-badge" style="color: var(--taken); background: var(--taken-tint);">Taken</span></div>
+
+            <div class="demo-day"><span>Yesterday, 16 Dec</span><span>3 taken · 1 missed</span></div>
+            <div class="demo-slot">Night · 20:00</div>
+            <div class="demo-log"><div><div>Glucophage 500mg</div><div class="demo-sub" style="color: var(--missed);">Not taken</div></div><span class="demo-badge" style="color: var(--missed); background: color-mix(in srgb, var(--missed) 16%, transparent);">Missed</span></div>
+            <div class="demo-log"><div><div>Norvasc 5mg</div><div class="demo-sub" style="color: var(--taken);">Taken at 20:12</div></div><span class="demo-badge" style="color: var(--taken); background: var(--taken-tint);">Taken</span></div>
+          </div>
+        </div>
+        <figcaption class="demo-cap"><strong>A history that keeps itself</strong>Every dose taken or missed, grouped by day, with an adherence summary and a PDF report for the doctor.</figcaption>
+      </figure>
+
+    </div>
+    <p style="margin: 28px auto 0; max-width: 620px; text-align: center; font-size: 12px; color: var(--text-secondary);">Screens recreated from cura's Android app. Names and medicines are a sample family, not real people.</p>
     </div>
   </section>
 
