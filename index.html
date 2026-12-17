@@ -163,6 +163,22 @@
   .demo-log { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 9px 12px; border-radius: 14px; background: var(--row); font-size: 13px; }
   .demo-sub { font-size: 11px; }
   .demo-badge { flex-shrink: 0; font-size: 11px; padding: 3px 9px; border-radius: 999px; }
+  /* Medications screen recreation (rebuilt Dec 17 from medications_screen.dart) */
+  .mc-banner { position: relative; display: flex; gap: 12px; padding: 12px 32px 12px 12px; border-radius: 12px; border: 2px solid var(--warn-allergy); background-color: color-mix(in srgb, var(--warn-allergy) 42%, var(--canvas)); background-image: radial-gradient(var(--panel-dot) 1px, transparent 1px); background-size: 14px 14px; }
+  .mc-plus { position: absolute; top: 9px; right: 9px; }
+  .mc-cond { border-radius: 12px; border: 1px solid var(--line); background: var(--card); padding: 10px 12px; display: flex; flex-direction: column; gap: 8px; align-items: flex-start; }
+  .mc-cond > div { align-self: stretch; }
+  .mc-chip-cond { font-size: 11px; padding: 4px 10px; border-radius: 8px; border: 1px solid var(--line); background: var(--row); color: var(--accent); }
+  .mc-card { border-radius: 24px; border: 1px solid var(--line); background-color: var(--card); padding: 14px 14px 6px; display: flex; flex-direction: column; gap: 3px; }
+  .mc-allergy { background-image: radial-gradient(ellipse 65% 50% at 102% -8%, color-mix(in srgb, var(--warn-allergy) 55%, transparent), transparent 72%), radial-gradient(var(--panel-dot) 1px, transparent 1px); background-size: 100% 100%, 14px 14px; }
+  .mc-interaction { background-image: radial-gradient(ellipse 65% 50% at 102% -8%, color-mix(in srgb, var(--warn-interaction) 55%, transparent), transparent 72%), radial-gradient(var(--panel-dot) 1px, transparent 1px); background-size: 100% 100%, 14px 14px; }
+  .mc-name { display: flex; align-items: flex-start; gap: 8px; font-size: 15px; font-variation-settings: 'wght' 650; margin-bottom: 8px; }
+  .mc-row { font-size: 12.5px; color: var(--text); }
+  .mc-row span { color: var(--text-secondary); }
+  .mc-label { font-size: 12px; color: var(--text-secondary); font-variation-settings: 'wght' 300; margin: 8px 0 3px; }
+  .mc-time { font-size: 12px; padding: 4px 10px; border-radius: 8px; background: var(--row); }
+  .mc-stop { display: flex; align-items: center; justify-content: center; gap: 6px; color: var(--warn-interaction); font-size: 13px; padding: 10px 0 4px; }
+  .mc-remove { text-align: center; font-size: 11.5px; color: var(--text-secondary); padding: 4px 0 8px; }
   .demo-cap { font-size: 14px; line-height: 1.55; color: var(--text-secondary); text-align: center; }
   .demo-cap strong { display: block; color: var(--text); font-size: 16px; font-weight: normal; font-variation-settings: 'wght' 500; margin-bottom: 4px; }
   /* FAQ accordion — native <details>/<summary>, themed to match cura's card/row system */
@@ -557,51 +573,80 @@
         <figcaption class="demo-cap"><strong>Ask cura</strong>Ask in plain words, by tapping a suggestion or typing. Answers come from your own family's records.</figcaption>
       </figure>
 
-      <!-- ===== Screen 2: Medications with warnings ===== -->
+      <!-- ===== Screen 2: Medications with warnings — rebuilt Dec 17 from
+           medications_screen.dart: CuraAppBar title + member name; the
+           allergy banner (_buildAllergyBanner) and conditions card; medication
+           cards (radius 28, dot grid, severity corner glow) with the name row's
+           warning icons, detail rows, Scheduled Times chips, Discontinue and
+           "Added by mistake? Remove medicine". ===== -->
       <figure class="demo-fig">
-        <div class="demo-phone">
+        <div class="demo-phone" style="position: relative;">
           <div class="demo-top">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--text)" stroke-width="1.8" stroke-linecap="round"><path d="M3.5 6.5h17M3.5 12h17M3.5 17.5h17"/></svg>
-            <span style="font-size: 17px; font-variation-settings: 'wght' 400;">Medications</span>
-            <span style="font-size: 12px; color: var(--text-secondary);">Darren</span>
+            <div style="text-align: center; line-height: 1.25;">
+              <div style="font-size: 17px; font-variation-settings: 'wght' 650;">Medications</div>
+              <div style="font-size: 12px; color: var(--text-secondary);">Darren Tan</div>
+            </div>
+            <span style="width: 20px;"></span>
           </div>
-          <div class="demo-body" style="gap: 12px;">
-            <div style="border-radius: 14px; padding: 10px 12px; border: 1px solid var(--warn-allergy); background: color-mix(in srgb, var(--warn-allergy) 12%, transparent); font-size: 12px;">
-              <span style="color: var(--warn-allergy); font-variation-settings: 'wght' 500;">Drug Allergies</span><br>
-              <span style="color: var(--text);">Penicillins</span>
-            </div>
+          <div class="demo-body" style="gap: 10px; max-height: 640px; overflow: hidden; -webkit-mask-image: linear-gradient(#000 88%, transparent); mask-image: linear-gradient(#000 88%, transparent);">
 
-            <div class="demo-med" style="border-color: var(--warn-allergy); box-shadow: 0 0 24px -8px var(--warn-allergy);">
-              <div class="demo-med-name">
-                <span>Augmentin 625mg Tablet</span>
-                <span class="demo-flag" style="color: var(--warn-allergy);">Allergy</span>
+            <!-- Drug Allergies banner -->
+            <div class="mc-banner">
+              <svg class="mc-plus" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--warn-allergy)" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--warn-allergy)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0;"><path d="M12 3.8L21 19.5H3z"/><path d="M12 9.8v4.4M12 17h.01"/></svg>
+              <div>
+                <div style="font-size: 14px; color: var(--warn-allergy); font-variation-settings: 'wght' 300;">Drug Allergies</div>
+                <div style="font-size: 13px; color: var(--text); margin-top: 2px;">Penicillins</div>
+                <div style="font-size: 11px; color: var(--text-secondary); margin-top: 5px;">Always verify medications with your healthcare provider.</div>
               </div>
-              <div class="demo-note" style="border-color: var(--warn-allergy);">Contains amoxicillin, a penicillin — Darren is recorded as allergic to Penicillins.</div>
-              <div class="demo-detail">Dosage: 1 Tablet · Twice daily<br>Course ends 21 Dec 2026</div>
             </div>
 
-            <div class="demo-med" style="border-color: var(--warn-interaction); box-shadow: 0 0 24px -8px var(--warn-interaction);">
-              <div class="demo-med-name">
-                <span>Brufen 400mg Tablet</span>
-                <span class="demo-flag" style="color: var(--warn-interaction);">Interaction</span>
+            <!-- Medical Conditions -->
+            <div class="mc-cond">
+              <div style="display: flex; align-items: center; justify-content: space-between;">
+                <span style="font-size: 13px; color: var(--accent); font-variation-settings: 'wght' 300;">Medical Conditions</span>
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
               </div>
-              <div class="demo-note" style="border-color: var(--warn-interaction);">With Micardis: anti-inflammatory painkillers can weaken blood-pressure medicines and strain the kidneys.</div>
-              <div class="demo-detail">Dosage: 1 Tablet · Three times daily</div>
+              <span class="mc-chip-cond">Hypertension</span>
             </div>
 
-            <div class="demo-med">
-              <div class="demo-med-name">
-                <span>Micardis 40mg Tablet</span>
-                <span class="demo-flag" style="color: var(--warn-interaction);">Interaction</span>
+            <!-- Card 1: allergy clash (red corner glow, red allergy icon) -->
+            <div class="mc-card mc-allergy">
+              <div class="mc-name">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0;"><g transform="rotate(45 12 12)"><rect x="8" y="3" width="8" height="18" rx="4"/><path d="M8 12h8"/></g></svg>
+                <span style="flex: 1;">Augmentin 625mg Tablet</span>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--warn-allergy)" stroke-width="2" stroke-linecap="round" style="flex-shrink: 0;" aria-label="Possible allergy conflict"><circle cx="12" cy="12" r="8.6"/><path d="M12 7.8v5M12 16.2h.01"/></svg>
               </div>
-              <div class="demo-detail">Dosage: 1 Tablet · Once daily</div>
+              <div class="mc-row"><span>Dosage:</span> 1 Tablet</div>
+              <div class="mc-row"><span>Frequency:</span> Twice daily</div>
+              <div class="mc-row"><span>Started:</span> 2026-12-15</div>
+              <div class="mc-row"><span>Course Ends:</span> 21 Dec 2026</div>
+              <div class="mc-label">Scheduled Times</div>
+              <div style="display: flex; gap: 6px;"><span class="mc-time">08:00</span><span class="mc-time">20:00</span></div>
+              <div class="mc-stop">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--warn-interaction)" stroke-width="1.9"><circle cx="12" cy="12" r="8.6"/><rect x="9" y="9" width="6" height="6" rx="1" fill="var(--warn-interaction)" stroke="none"/></svg>
+                Discontinue
+              </div>
+              <div class="mc-remove">Added by mistake? Remove medicine</div>
             </div>
 
-            <div class="demo-fold"><span>Finished courses (1)</span><span>⌄</span></div>
-            <div class="demo-fold"><span>Discontinued courses (1)</span><span>⌄</span></div>
+            <!-- Card 2: interaction (orange corner glow, orange warning icon) -->
+            <div class="mc-card mc-interaction">
+              <div class="mc-name">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0;"><g transform="rotate(45 12 12)"><rect x="8" y="3" width="8" height="18" rx="4"/><path d="M8 12h8"/></g></svg>
+                <span style="flex: 1;">Brufen 400mg Tablet</span>
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="var(--warn-interaction)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0;" aria-label="Known interaction"><path d="M12 3.8L21 19.5H3z"/><path d="M12 9.8v4.4M12 17h.01"/></svg>
+              </div>
+              <div class="mc-row"><span>Dosage:</span> 1 Tablet</div>
+              <div class="mc-row"><span>Frequency:</span> Three times daily</div>
+              <div class="mc-row"><span>Started:</span> 2026-12-16</div>
+              <div class="mc-label">Scheduled Times</div>
+              <div style="display: flex; gap: 6px;"><span class="mc-time">08:00</span><span class="mc-time">14:00</span><span class="mc-time">20:00</span></div>
+            </div>
           </div>
         </div>
-        <figcaption class="demo-cap"><strong>Safety checks, in plain sight</strong>Allergy clashes and known interactions are flagged on the medicine itself, checked against Singapore's HSA registry.</figcaption>
+        <figcaption class="demo-cap"><strong>Safety checks, in plain sight</strong>A coloured glow and icon on the medicine itself — red for an allergy clash, orange for a known interaction. Tap the icon to see why, checked against Singapore's HSA registry.</figcaption>
       </figure>
 
       <!-- ===== Screen 3: Dose history ===== -->
