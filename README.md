@@ -21,3 +21,8 @@ assets/fonts/             GoogleSansFlex variable font used across the page
   (respects `prefers-reduced-motion`)
 - A self-contained alpha-testimonials carousel
 - Responsive layout from phone through desktop widths
+
+## Before launch — must do
+
+- **Remove the placeholder reviews.** The "Placeholder reviews · preview only" section (`#reviews`) holds invented quotes for the family preview (Dec 17, 2026). Replace them with real alpha testers' words, shared with their permission — or remove the section.
+- Re-check every claim against the app as built: "Coming later" sections (Research & rewards, secondary caregivers) must not read as live features.
