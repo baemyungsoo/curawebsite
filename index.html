@@ -149,20 +149,6 @@
   .demo-q { align-self: flex-end; max-width: 82%; padding: 8px 12px; border-radius: 16px 16px 4px 16px; background: var(--accent-container); font-size: 13px; }
   .demo-a { font-size: 13px; line-height: 1.55; }
   .demo-chip { flex-shrink: 0; padding: 6px 11px; border-radius: 999px; border: 1px solid var(--line); font-size: 12px; color: var(--text); }
-  .demo-med { border-radius: 16px; background: var(--card); border: 1px solid var(--line); padding: 12px 14px; display: flex; flex-direction: column; gap: 8px; }
-  .demo-med-name { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 14px; font-variation-settings: 'wght' 500; }
-  .demo-flag { flex-shrink: 0; font-size: 11px; padding: 3px 8px; border-radius: 999px; border: 1px solid currentColor; }
-  .demo-note { font-size: 12px; line-height: 1.45; color: var(--text-secondary); border-left: 2px solid; padding-left: 8px; }
-  .demo-detail { font-size: 12px; color: var(--text-secondary); }
-  .demo-fold { display: flex; justify-content: space-between; padding: 4px 4px; font-size: 13px; color: var(--text-secondary); font-variation-settings: 'wght' 500; }
-  .demo-pill { padding: 6px 14px; border-radius: 999px; background: var(--row); color: var(--text-secondary); font-size: 12px; }
-  .demo-pill-on { background: var(--glow-blue); color: var(--text); }
-  .demo-day { display: flex; justify-content: space-between; align-items: baseline; font-size: 13px; font-variation-settings: 'wght' 500; margin-top: 2px; }
-  .demo-day span:last-child { font-size: 11px; color: var(--text-secondary); font-variation-settings: 'wght' 400; }
-  .demo-slot { font-size: 11px; color: var(--text-secondary); margin-bottom: -4px; }
-  .demo-log { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 9px 12px; border-radius: 14px; background: var(--row); font-size: 13px; }
-  .demo-sub { font-size: 11px; }
-  .demo-badge { flex-shrink: 0; font-size: 11px; padding: 3px 9px; border-radius: 999px; }
   /* Medications screen recreation (rebuilt Dec 17 from medications_screen.dart) */
   .mc-banner { position: relative; display: flex; gap: 12px; padding: 12px 32px 12px 12px; border-radius: 12px; border: 2px solid var(--warn-allergy); background-color: color-mix(in srgb, var(--warn-allergy) 42%, var(--canvas)); background-image: radial-gradient(var(--panel-dot) 1px, transparent 1px); background-size: 14px 14px; }
   .mc-plus { position: absolute; top: 9px; right: 9px; }
@@ -179,6 +165,24 @@
   .mc-time { font-size: 12px; padding: 4px 10px; border-radius: 8px; background: var(--row); }
   .mc-stop { display: flex; align-items: center; justify-content: center; gap: 6px; color: var(--warn-interaction); font-size: 13px; padding: 10px 0 4px; }
   .mc-remove { text-align: center; font-size: 11.5px; color: var(--text-secondary); padding: 4px 0 8px; }
+  /* Dose History screen recreation (rebuilt Dec 17 from log_screen.dart) */
+  .dh-stats { border-radius: 16px; padding: 14px; text-align: center; color: #fff; border: 0.5px solid rgba(255,255,255,0.12); background-color: color-mix(in srgb, var(--cta) 50%, var(--canvas)); background-image: radial-gradient(var(--panel-dot) 1px, transparent 1px); background-size: 14px 14px; }
+  .dh-stat-row { display: flex; justify-content: space-evenly; align-items: center; margin-top: 10px; font-size: 12px; color: rgba(255,255,255,0.7); }
+  .dh-num { font-size: 24px; font-weight: bold; color: #fff; line-height: 1.2; }
+  .dh-div { width: 1px; height: 34px; background: rgba(255,255,255,0.3); }
+  .dh-tab { flex: 1; text-align: center; padding: 6px 0; border-radius: 10px; background: var(--row); color: var(--text-secondary); font-size: 13px; font-variation-settings: 'wght' 300; }
+  .dh-tab-on { background: var(--cta); color: var(--on-cta); }
+  .dh-day { border-radius: 16px; border: 1px solid var(--line); background-color: var(--card); background-image: radial-gradient(ellipse 85% 45% at 85% 124%, color-mix(in srgb, var(--glow-teal) 55%, transparent), transparent 75%), radial-gradient(var(--panel-dot) 1px, transparent 1px); background-size: 100% 100%, 14px 14px; }
+  .dh-day-missed { background-image: radial-gradient(ellipse 65% 50% at 102% -8%, color-mix(in srgb, var(--missed) 55%, transparent), transparent 72%), radial-gradient(var(--panel-dot) 1px, transparent 1px); }
+  .dh-day-head { display: flex; justify-content: space-between; align-items: center; padding: 12px 14px; }
+  .dh-count { font-size: 12px; color: var(--text-secondary); margin-top: 1px; }
+  .dh-slot { margin: 0 12px 12px; padding: 10px; border-radius: 10px; background: var(--row); border: 1px solid var(--line); }
+  .dh-slot-head { display: flex; align-items: center; gap: 4px; font-size: 12.5px; font-weight: 600; color: var(--text-secondary); margin-bottom: 4px; }
+  .dh-row { display: flex; align-items: center; gap: 8px; padding: 6px 4px; }
+  .dh-name { font-size: 13.5px; font-variation-settings: 'wght' 300; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .dh-dose { font-size: 11.5px; color: var(--text-secondary); }
+  .dh-at { font-size: 11px; color: var(--taken); }
+  .dh-badge { flex-shrink: 0; font-size: 11px; padding: 3px 8px; border-radius: 20px; color: var(--taken); background: color-mix(in srgb, var(--taken) 10%, transparent); border: 1px solid color-mix(in srgb, var(--taken) 30%, transparent); font-variation-settings: 'wght' 300; }
   .demo-cap { font-size: 14px; line-height: 1.55; color: var(--text-secondary); text-align: center; }
   .demo-cap strong { display: block; color: var(--text); font-size: 16px; font-weight: normal; font-variation-settings: 'wght' 500; margin-bottom: 4px; }
   /* FAQ accordion — native <details>/<summary>, themed to match cura's card/row system */
@@ -649,43 +653,89 @@
         <figcaption class="demo-cap"><strong>Safety checks, in plain sight</strong>A coloured glow and icon on the medicine itself — red for an allergy clash, orange for a known interaction. Tap the icon to see why, checked against Singapore's HSA registry.</figcaption>
       </figure>
 
-      <!-- ===== Screen 3: Dose history ===== -->
+      <!-- ===== Screen 3: Dose history — rebuilt Dec 17 from log_screen.dart:
+           two-line title + refresh and report actions; the blue Adherence
+           Summary card (_buildStatsCard); All / Taken / Missed filter buttons;
+           one card per day (dot grid, teal glow, or a missed-colour corner
+           glow when a dose was missed) that expands into time-slot boxes with
+           compact medication rows (_buildCompactMedicationRow). ===== -->
       <figure class="demo-fig">
         <div class="demo-phone">
           <div class="demo-top">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--text)" stroke-width="1.8" stroke-linecap="round"><path d="M3.5 6.5h17M3.5 12h17M3.5 17.5h17"/></svg>
-            <span style="font-size: 17px; font-variation-settings: 'wght' 400;">Dose History</span>
-            <span style="font-size: 12px; color: var(--text-secondary);">Grace Lim</span>
+            <div style="text-align: center; line-height: 1.25; margin-left: 34px;">
+              <div style="font-size: 17px; font-variation-settings: 'wght' 650;">Dose History</div>
+              <div style="font-size: 12px; color: var(--text-secondary);">Grace Lim</div>
+            </div>
+            <div style="display: flex; gap: 14px;">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--text)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-label="Refresh history"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 5v6h-6"/></svg>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--text)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-label="Adherence report (PDF)"><rect x="4" y="4" width="16" height="16" rx="2.5"/><path d="M8 16v-3M12 16V8M16 16v-5"/></svg>
+            </div>
           </div>
-          <div class="demo-body" style="gap: 12px;">
-            <div class="demo-med" style="gap: 10px;">
-              <div style="font-size: 14px; font-variation-settings: 'wght' 500;">Adherence Summary</div>
-              <div style="font-size: 22px; color: var(--taken);">92% <span style="font-size: 13px; color: var(--text-secondary);">of all doses taken</span></div>
-              <div style="display: flex; justify-content: space-around; text-align: center; font-size: 11px; color: var(--text-secondary);">
-                <div><div style="font-size: 17px; color: var(--text);">38</div>Total</div>
-                <div><div style="font-size: 17px; color: var(--taken);">35</div>Taken</div>
-                <div><div style="font-size: 17px; color: var(--missed);">3</div>Missed</div>
+          <div class="demo-body" style="gap: 10px;">
+
+            <!-- Adherence Summary -->
+            <div class="dh-stats">
+              <div style="font-size: 15px; font-variation-settings: 'wght' 300;">Adherence Summary</div>
+              <div style="font-size: 12px; opacity: 0.7; margin-top: 2px;">92% of all doses taken</div>
+              <div class="dh-stat-row">
+                <div><div class="dh-num">38</div>Total</div>
+                <span class="dh-div"></span>
+                <div><div class="dh-num" style="color: #69F0AE;">35</div>Taken</div>
+                <span class="dh-div"></span>
+                <div><div class="dh-num" style="color: #FF5252;">3</div>Missed</div>
               </div>
             </div>
 
+            <!-- Filters -->
             <div style="display: flex; gap: 8px;">
-              <span class="demo-pill demo-pill-on">All</span>
-              <span class="demo-pill">Taken</span>
-              <span class="demo-pill">Missed</span>
+              <span class="dh-tab dh-tab-on">All</span>
+              <span class="dh-tab">Taken</span>
+              <span class="dh-tab">Missed</span>
             </div>
 
-            <div class="demo-day"><span>Today, 17 Dec</span><span>2 taken · 0 missed</span></div>
-            <div class="demo-slot">Morning · 08:00</div>
-            <div class="demo-log"><div><div>Glucophage 500mg</div><div class="demo-sub" style="color: var(--taken);">Taken at 08:05</div></div><span class="demo-badge" style="color: var(--taken); background: var(--taken-tint);">Taken</span></div>
-            <div class="demo-log"><div><div>Norvasc 5mg</div><div class="demo-sub" style="color: var(--taken);">Taken at 08:05</div></div><span class="demo-badge" style="color: var(--taken); background: var(--taken-tint);">Taken</span></div>
+            <!-- Today: expanded -->
+            <div class="dh-day">
+              <div class="dh-day-head">
+                <div><div style="font-size: 15px;">Today</div><div class="dh-count">2 taken · 0 missed</div></div>
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--text-secondary)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 15l6-6 6 6"/></svg>
+              </div>
+              <div class="dh-slot">
+                <div class="dh-slot-head">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="var(--text-secondary)" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5v5l3 1.8"/></svg>
+                  8:00 AM
+                </div>
+                <div class="dh-row">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="var(--taken)"><circle cx="12" cy="12" r="10"/><path d="M7.5 12.3l3 3 6-6.3" fill="none" stroke="var(--canvas)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  <div style="flex: 1; min-width: 0;"><div class="dh-name">Glucophage 500mg</div><div class="dh-dose">1 Tablet</div><div class="dh-at">Taken at 08:05</div></div>
+                  <span class="dh-badge">Taken</span>
+                </div>
+                <div class="dh-row">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="var(--taken)"><circle cx="12" cy="12" r="10"/><path d="M7.5 12.3l3 3 6-6.3" fill="none" stroke="var(--canvas)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  <div style="flex: 1; min-width: 0;"><div class="dh-name">Norvasc 5mg</div><div class="dh-dose">1 Tablet</div><div class="dh-at">Taken at 08:05</div></div>
+                  <span class="dh-badge">Taken</span>
+                </div>
+              </div>
+            </div>
 
-            <div class="demo-day"><span>Yesterday, 16 Dec</span><span>3 taken · 1 missed</span></div>
-            <div class="demo-slot">Night · 20:00</div>
-            <div class="demo-log"><div><div>Glucophage 500mg</div><div class="demo-sub" style="color: var(--missed);">Not taken</div></div><span class="demo-badge" style="color: var(--missed); background: color-mix(in srgb, var(--missed) 16%, transparent);">Missed</span></div>
-            <div class="demo-log"><div><div>Norvasc 5mg</div><div class="demo-sub" style="color: var(--taken);">Taken at 20:12</div></div><span class="demo-badge" style="color: var(--taken); background: var(--taken-tint);">Taken</span></div>
+            <!-- Yesterday: a dose was missed — missed-colour corner glow -->
+            <div class="dh-day dh-day-missed">
+              <div class="dh-day-head">
+                <div><div style="font-size: 15px;">Yesterday</div><div class="dh-count">2 taken · 1 missed</div></div>
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--text-secondary)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+              </div>
+            </div>
+
+            <!-- Older day, collapsed -->
+            <div class="dh-day">
+              <div class="dh-day-head">
+                <div><div style="font-size: 15px;">Mon, 15 Dec</div><div class="dh-count">3 taken · 0 missed</div></div>
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--text-secondary)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+              </div>
+            </div>
           </div>
         </div>
-        <figcaption class="demo-cap"><strong>A history that keeps itself</strong>Every dose taken or missed, grouped by day, with an adherence summary and a PDF report for the doctor.</figcaption>
+        <figcaption class="demo-cap"><strong>A history that keeps itself</strong>Every dose taken or missed, one card per day — a missed dose tints the day's card. Tap a dose to correct it, or turn any date range into a PDF report for the doctor.</figcaption>
       </figure>
 
     </div>
