@@ -136,7 +136,8 @@
   }
   /* Features grid: like a switch forcing a fixed number of ports per row instead of auto-negotiating —
      2 columns (so 4 rows of 2) on narrow screens, 4 columns (2 rows of 4) once there's enough width for cura's 8 feature cards. */
-  .features-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+  .features-grid { display: grid; grid-template-columns: repeat(2, 1fr); grid-auto-rows: 1fr; gap: 20px; }
+  /* grid-auto-rows: 1fr (Dec 17) — every card the same size, set by the tallest one */
   @media (min-width: 720px) {
     .features-grid { grid-template-columns: repeat(4, 1fr); }
   }
